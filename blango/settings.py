@@ -81,6 +81,10 @@ class Dev(Configuration):
   CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
   CRISPY_TEMPLATE_PACK = "bootstrap5"
 
+  EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
+  ACCOUNT_ACTIVATION_DAYS = 7
+
+
 
   # Application definition
 
@@ -92,6 +96,7 @@ class Dev(Configuration):
       'django.contrib.messages',
       'django.contrib.staticfiles',
       'blog',
+      'blango_auth',
       "crispy_forms",
       "crispy_bootstrap5",
       "debug_toolbar"
@@ -184,6 +189,11 @@ class Dev(Configuration):
   # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
   DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+  LOGIN_REDIRECT_URL = "/accounts/profile/"
+  LOGOUT_REDIRECT_URL = "/accounts/login/"
+
+
 
 class Prod(Dev):
     DEBUG = False
