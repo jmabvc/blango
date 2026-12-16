@@ -99,10 +99,12 @@ class Dev(Configuration):
       'blango_auth',
       "crispy_forms",
       "crispy_bootstrap5",
-      "debug_toolbar"
+      "debug_toolbar",
+      "corsheaders",
   ]
 
   MIDDLEWARE = [
+      'corsheaders.middleware.CorsMiddleware',
       'django.middleware.security.SecurityMiddleware',
       'django.contrib.sessions.middleware.SessionMiddleware',
       'django.middleware.common.CommonMiddleware',
@@ -112,6 +114,8 @@ class Dev(Configuration):
       # 'django.middleware.clickjacking.XFrameOptionsMiddleware',
       "debug_toolbar.middleware.DebugToolbarMiddleware",
   ]
+
+  CORS_ALLOWED_ORIGINS = ["http://localhost:3000"]
 
   ROOT_URLCONF = 'blango.urls'
 
