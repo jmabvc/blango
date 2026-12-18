@@ -101,6 +101,7 @@ class Dev(Configuration):
       "crispy_bootstrap5",
       "debug_toolbar",
       "corsheaders",
+      "rest_framework"
   ]
 
   MIDDLEWARE = [
